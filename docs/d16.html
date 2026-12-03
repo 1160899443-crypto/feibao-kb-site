@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>费控标准与差旅标准配置口径（上海宝冶 20261126 版） · 费报知识库</title><style>body{margin:0;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}h1,h2,h3{line-height:1.35}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:28px 0 8px;color:#1f4e79;border-bottom:1px solid #d8e2ec;padding-bottom:4px}
+h3{font-size:17px;margin:20px 0 6px;color:#2b2b2b}h4{font-size:15px;margin:16px 0 4px;color:#1f4e79}
+p{margin:6px 0}ul,ol{margin:6px 0 6px 22px}li{margin:2px 0}
+code{background:#f4f5f7;padding:1px 4px;border-radius:3px;font:13px/1.5 Menlo,Consolas,monospace}
+pre{background:#f7f8fa;border:1px solid #e6e8eb;border-radius:6px;padding:10px 12px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border:1px solid #d9dde3;padding:6px 8px;vertical-align:top}
+th{background:#2e5c8a;color:#fff;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:10px 0;padding:8px 12px;background:#f4f6f9;border-left:3px solid #9db4cb;color:#4a5560}
+img{max-width:100%;height:auto;border:1px solid #e6e8eb;border-radius:4px;margin:8px 0;display:block}
+.meta{color:#6b7480;font-size:13px;margin:0 0 20px}
+.nav{background:#f7f9fb;border-bottom:1px solid #e3e8ee;padding:10px 24px;font-size:14px}
+.nav a{color:#1a56a8;text-decoration:none;margin-right:14px}
+.grp{font:600 13px/1.6 inherit;color:#6b7480;letter-spacing:.04em;margin:22px 0 4px}
+.card{display:block;padding:9px 12px;border:1px solid #e3e8ee;border-radius:8px;margin:6px 0;color:#1f2328;text-decoration:none}
+.card:hover{background:#f6f9fc;border-color:#b9cde0}
+.card small{color:#6b7480}</style></head><body><div class="nav"><a href="../index.html">费报知识库</a><a href="../index.html">目录</a></div><div class="wrap"><h1>费控标准与差旅标准配置口径（上海宝冶 20261126 版）</h1><p class="meta">基础资料与页面交互 ｜ 源文件 references/04-基础资料与页面交互/费控标准与差旅标准配置口径.md ｜ sha256 a040da4ebd79</p><h1>费控标准与差旅标准配置口径（上海宝冶 20261126 版）</h1>
+<blockquote>来源：<code>SHBY-财务管理配置值收集表-20261126_V1.0.xlsx</code>（宝冶财务管控配置收集表），取其中 <code>费用报账-费控标准</code>、<code>费用报账-城市等级</code>、<code>费用报账-报销等级</code>、<code>费用报账-差旅同住标准</code>、<code>费用报账-标准类型</code>、<code>费用报账-金额标准</code>、<code>费用报账-浮动类型</code>、<code>费用报账-出差类型</code> 等页签。 组织机构：<code>60021881</code>（宝冶总部）。凡标「实测」的，均为 2026-12-01 / 12-02 STG 系统读数。</blockquote>
+<h2>一、报销等级 ↔ 职级档次</h2>
+<table><thead><tr><th>报销等级名称</th><th>职级（jobGrade）</th><th>配置中的职级代码</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>1-上海宝冶企业主要负责人</td><td>21</td><td>us-000677</td></tr><tr><td>1-上海宝冶企业副职负责人、非班子高管、公司中层正职及相应层级专家人才、相当职务层级</td><td>20、19、18、17</td><td>us-000676</td></tr><tr><td>1-上海宝冶其他人员</td><td>16 ~ 1</td><td>us-000675</td></tr></tbody></table>
+<blockquote>职级代码与档次的对应关系，由「实测读数 850」与「配置表中 <code>us-000676 × 城市等级 11022 = 850</code>」交叉验证得出；<code>us-000677=960</code>、<code>us-000675=680</code> 同理。</blockquote>
+<h2>二、境内住宿标准（申请与报销同值，元/天）</h2>
+<table><thead><tr><th>职级</th><th>城市等级 <code>11022</code>（一线/特殊档）</th><th>城市等级 <code>11023</code>（其他城市）</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>us-000677 主要负责人</td><td>960</td><td>900</td></tr><tr><td>us-000676 副职 / 中层正职</td><td><strong>850</strong></td><td>750</td></tr><tr><td>us-000675 其他人员</td><td>680</td><td>600</td></tr></tbody></table>
+<ul><li><strong>实测（2026-12-01/02）</strong>：<code>[住宿明细]模块</code> 选「中国/上海市/上海市」或「中国/北京市/北京市辖区」→ <code>报销标准(元/天)</code> = <strong>850.00</strong>，与配置 <code>us-000676 × 11022</code> 完全一致；<strong>城市未选时为 <code>0.00</code></strong>。</li><li>城市属于哪一档查 <code>费用报账-城市等级</code>：<code>11023</code> 下共 3588 条城市（合肥、兰州、石家庄、福州等均在其中）；<code>11022</code> 的城市清单未随本次导出表提供，上海/北京实测落在该档。</li><li>因此「住宿标准出不来」的第一顺位原因是<strong>住宿城市没选</strong>，第二顺位才是<strong>职级没带出来</strong>（职级为空时匹配不到任何一档）。</li></ul>
+<h2>三、座席（座位）标准</h2>
+<table><thead><tr><th>交通工具</th><th>座位等级代码</th><th>页面显示（实测）</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>飞机 plane</td><td><code>Y</code></td><td>经济舱</td></tr><tr><td>火车 train</td><td><code>T_1</code>、<code>T_3</code>、<code>T_J</code>、<code>T_O</code>、<code>T_8</code> 等多档</td><td>硬座，硬卧，二等软座</td></tr><tr><td>轮船 ship</td><td><code>②</code>、<code>③</code></td><td>—</td></tr></tbody></table>
+<ul><li><strong>实测（2026-12-02）</strong>：同一 <code>[行程明细]模块</code> 行，只把交通工具由飞机改成火车，<code>座席标准</code> 由 <code>经济舱</code> 变为 <code>硬座，硬卧，二等软座</code>；出发地/目的地/日期全空也能带出。</li></ul>
+<h2>四、出差补助与餐费扣减（元）</h2>
+<table><thead><tr><th>标准</th><th>金额</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>上海宝冶境内报销出差补助</td><td><strong>100 / 天</strong>（三档职级相同）</td></tr><tr><td>差旅扣减补助-早餐 / 午餐 / 晚餐</td><td>20 / 40 / 40</td></tr><tr><td>一般费用报销误餐标准</td><td>30</td></tr><tr><td>业务招待-早餐 / 午餐 / 晚餐</td><td>20 / 40 / 40</td></tr><tr><td>业务招待申请招待标准</td><td>200</td></tr><tr><td>业务招待-白酒 / 红酒</td><td>1 / 0.67</td></tr></tbody></table>
+<h2>五、同住标准（配置项）</h2>
+<table><thead><tr><th>配置项</th><th>值</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>金额标准</td><td>孰低金额 + 孰高金额</td></tr><tr><td>系数</td><td><strong>0.7</strong></td></tr><tr><td>是否启用</td><td>是</td></tr></tbody></table>
+<blockquote>注意：这段是<strong>后台同住标准的配置</strong>；它不等于页面上的「单男单女」开关。<strong>实测</strong>：在 <code>[住宿明细]模块</code> 切换 <code>单男单女 是 / 否</code>，<code>报销标准(元/天)</code> 都是 <code>850.00</code>，不随该开关变化。</blockquote>
+<h2>六、控制策略（决定超标是"弹警告"还是"直接拦"）</h2>
+<table><thead><tr><th>标准规则</th><th>控制策略</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>境内<strong>申请</strong>行程标准 / 住宿标准</td><td>警告提示（弱控）</td></tr><tr><td>境内<strong>报销</strong>行程标准</td><td>警告提示（弱控）</td></tr><tr><td>境内<strong>报销</strong>住宿标准</td><td><strong>拒绝提交（强控）</strong></td></tr><tr><td>境内报销出差补助</td><td>警告提示（弱控）</td></tr><tr><td>境外申请 / 报销住宿标准</td><td>拒绝提交（强控）</td></tr><tr><td>业务招待各项（早/午/晚餐、酒水、招待标准）</td><td>拒绝提交（强控）</td></tr></tbody></table>
+<p><strong>对客口径</strong>：申请单里住宿超标准只弹提示、可以保存提交；<strong>差旅报销单里住宿超标会被直接拒绝提交</strong>，需要按制度补超标理由或调整金额。这条是配置差异导致的，不是系统 bug。</p>
+<h2>七、城市等级分组（境内）</h2>
+<table><thead><tr><th>城市等级</th><th>名称</th><th>条目数</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>11022</td><td>上海宝冶城市分组-境内-（一线/特殊档，导出表未列城市）</td><td>—</td></tr><tr><td>11023</td><td>上海宝冶城市分组-境内-<strong>其他城市</strong></td><td>3588</td></tr></tbody></table>
+<h2>八、尚未覆盖</h2>
+<ol><li><strong>境外标准</strong>（<code>上海宝冶境外申请/报销住宿标准</code> 等）按国家/城市维度另配，单位与档位（如 <code>境外-80美元|11024</code>）需单独取数后再写。</li><li><code>11022</code> 档对应的<strong>城市清单</strong>在导出表里缺失，只能按实测（上海、北京）确认，不能凭表推断其他城市。</li><li>同住标准的 <code>0.7 系数</code> 与「孰低+孰高」在页面上的<strong>实际计算落点</strong>（申请单 <code>报销标准</code> 已实测不随之变化；是否只作用于报销单金额）未实测。</li></ol></div></body></html>

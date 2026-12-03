@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运维配置与用户操作 Tips · 费报知识库</title><style>body{margin:0;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}h1,h2,h3{line-height:1.35}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:28px 0 8px;color:#1f4e79;border-bottom:1px solid #d8e2ec;padding-bottom:4px}
+h3{font-size:17px;margin:20px 0 6px;color:#2b2b2b}h4{font-size:15px;margin:16px 0 4px;color:#1f4e79}
+p{margin:6px 0}ul,ol{margin:6px 0 6px 22px}li{margin:2px 0}
+code{background:#f4f5f7;padding:1px 4px;border-radius:3px;font:13px/1.5 Menlo,Consolas,monospace}
+pre{background:#f7f8fa;border:1px solid #e6e8eb;border-radius:6px;padding:10px 12px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border:1px solid #d9dde3;padding:6px 8px;vertical-align:top}
+th{background:#2e5c8a;color:#fff;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:10px 0;padding:8px 12px;background:#f4f6f9;border-left:3px solid #9db4cb;color:#4a5560}
+img{max-width:100%;height:auto;border:1px solid #e6e8eb;border-radius:4px;margin:8px 0;display:block}
+.meta{color:#6b7480;font-size:13px;margin:0 0 20px}
+.nav{background:#f7f9fb;border-bottom:1px solid #e3e8ee;padding:10px 24px;font-size:14px}
+.nav a{color:#1a56a8;text-decoration:none;margin-right:14px}
+.grp{font:600 13px/1.6 inherit;color:#6b7480;letter-spacing:.04em;margin:22px 0 4px}
+.card{display:block;padding:9px 12px;border:1px solid #e3e8ee;border-radius:8px;margin:6px 0;color:#1f2328;text-decoration:none}
+.card:hover{background:#f6f9fc;border-color:#b9cde0}
+.card small{color:#6b7480}</style></head><body><div class="nav"><a href="../index.html">费报知识库</a><a href="../index.html">目录</a></div><div class="wrap"><h1>运维配置与用户操作 Tips</h1><p class="meta">项目组对接与运维台账 ｜ 源文件 references/05-项目组对接与运维台账/运维配置与用户操作Tips.md ｜ sha256 cb846bc050ad</p><h1>运维配置与用户操作 Tips</h1>
+<blockquote>本页整理自《测试配置与用户操作知识库》，覆盖费用报账与商旅模块的<strong>运维配置规范（审批流配置、费用角色权限）</strong>以及<strong>一线用户高频填单与商旅操作 Tips</strong>，供智能客服与运维人员快速检索、答复或引导提单。</blockquote>
+<h2>高频问题速查表</h2>
+<table><thead><tr><th>场景 / 现象</th><th>归属分类</th><th>一句话解法</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>登录后无「费用报账 / 商旅订单」菜单</td><td>费用角色权限</td><td>联系项目组登记，提供：人员、账号、单位、所需角色</td></tr><tr><td>右上角切换员工组织时提示组织权限错误</td><td>费用角色权限</td><td>联系项目组登记确认，统一排查数据来源问题</td></tr><tr><td>单据账簿为空</td><td>境外差旅申请</td><td>先选表头会计主体；仍为空则清缓存并开启无痕模式</td></tr><tr><td>实际出差时长超过原申请日期</td><td>通用事前申请</td><td>未锁单可直接修改申请单；已锁单则超出部分发起新申请单</td></tr><tr><td>线下订票上传发票无法自动带入信息</td><td>境内差旅报销</td><td>线下订票需手动填写；对公发票系统可自动识别带入</td></tr><tr><td>业务招待报销改明细行后分摊/收款未变</td><td>业务招待报销</td><td>需手动重新生成「分摊行」和「收款信息行」</td></tr><tr><td>提示「人员字典未维护」</td><td>员工借款申请</td><td>提供人员、账号、性别、单位，由运维组维护「人员信息」</td></tr><tr><td>人员信息已维护仍报未匹配到人员字典</td><td>通用填单</td><td>从「应用」入口找「员工账户」手工维护，并报项目组查数据源</td></tr><tr><td>真实发票识别后未带到发票明细</td><td>通用填单</td><td>联系本单位税务老师确认税局「乐企」申请是否提交及开通时间</td></tr><tr><td>费控标准未带出（显示超标）</td><td>通用填单</td><td>截图并附员工信息反馈给费用组</td></tr><tr><td>单据会计主体未自动带出</td><td>通用填单</td><td>联系费用组【王悠然】，提供姓名、4A账号及最细层级单位/部门</td></tr><tr><td>费用分摊区域科目信息未自动带出</td><td>通用填单</td><td>截图反馈费用组；临时可按单据类型手选核算科目/对方科目/成本费用项目（见下文对照表）</td></tr><tr><td>收款信息资金计划类型/现金流量项未自动带出</td><td>通用填单</td><td>反馈后临时手选资金计划类型 <code>10021001 经营流出-支付其他-日常管理性支出-日常费用</code>（现金流量项自动带出）</td></tr><tr><td>选择「业务类型」弹窗勾选后未生效</td><td>通用填单</td><td>选中单选框后必须点击弹窗右下角蓝色【确定】按钮</td></tr><tr><td>提交后提示「单据类型未关联资金计划」</td><td>通用填单</td><td>非报错，仅为系统提示，不影响单据正常提交</td></tr><tr><td>商旅预订行程/酒店提示超标</td><td>商旅操作</td><td>可以继续提交，按提示补充超标理由即可</td></tr></tbody></table>
+<h2>一、运维配置</h2>
+<h3>1. 费用审批流配置规范</h3>
+<table><thead><tr><th>场景 / 问题</th><th>配置做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>部分员工无 4A 账号</td><td>只配置有 4A 账号的员工；凡有 4A 账号的人员都加入网关判断中，无需考虑该人员在流程角色管理范围内是否维护了部门编码。</td></tr><tr><td>审批节点找不到对应审批人</td><td>每个审批节点统一配置「找不到人跳过」。</td></tr><tr><td>一人同时拥有两个流程角色时分支网关配置</td><td>遵循<strong>配高原则</strong>：例如某人既是分管领导又是总经理，则分支网关配置为「总经理」。</td></tr><tr><td>尚未确认的主体如何处理</td><td>没有确认的主体，统一配置一条「自己批自己」的审批流。</td></tr><tr><td>只有老 NC 部门编码、无企信编码（统建系统部门编码）</td><td>先在 <code>tree</code> 文件中进行检索匹配；若仍找不到对应编码，标注出来暂不配置。</td></tr><tr><td>审批流节点选人时，一人有多个组织权限</td><td>在「人员选择」弹窗搜索 4A 账号时可能出现多条记录（如 <code>中国五矿/虚拟组织</code> 与实际单位组织），任选其中任意一条即可，无需刻意匹配对应组织，只要<strong>4A 账号正确</strong>就行。</td></tr></tbody></table>
+<h3>2. 费用角色权限处理规范</h3>
+<ul><li><strong>角色权限缺失</strong></li><li><strong>现象</strong>：用户登录后看不到相关模块菜单（如「费用报账」「商旅订单」）。</li><li><strong>处理步骤</strong>：引导用户联系项目组登记确认后添加对应权限，需提供以下 4 项信息：</li><li>信息清单：<code>人员</code>、<code>账号</code>、<code>单位</code>、<code>权限（角色）</code></li><li>填写示例：<code>张三；zhangs；宝冶总部；商旅-普通用户、费用报账-查询岗、费用报账-经办岗</code></li><li><strong>切换组织权限报错</strong></li><li><strong>现象</strong>：点击界面右上角切换员工组织时，出现「组织权限错误」。</li><li><strong>处理步骤</strong>：引导用户联系项目组登记确认，由项目组统一排查组织数据来源问题。</li></ul>
+<h2>二、费用填单 Tips</h2>
+<h3>1. 境内 / 境外差旅申请</h3>
+<ul><li><strong>订票时申请单日期无法自动带到订票界面</strong>（境内差旅申请）</li><li><strong>处理</strong>：在订票界面手动填写日期即可。</li><li><strong>实际发生出差日期晚于原申请日期</strong>（境内差旅申请）</li><li><strong>建议</strong>：发起差旅申请时建议提前留出富余时间，避免后续超期。</li><li><strong>申请日期内正常出差，但需增加途经点</strong>（境外差旅申请）</li><li><strong>处理</strong>：照常申请即可，系统不做强控；但后续报销时，业务侧可能需要补充附件说明。</li><li><strong>单据账簿为空</strong>（境外差旅申请）</li><li><strong>处理</strong>：先选择表头的「会计主体」；若选择后仍为空，需清理浏览器缓存并开启无痕模式重试。</li></ul>
+<h3>2. 通用事前申请与业务招待申请</h3>
+<ul><li><strong>申请日期内正常出差，但实际出差时长超过原申请日期</strong>（通用事前申请）</li><li><strong>处理</strong>：若系统尚未锁单，可直接修改原申请单；若系统已锁单，超出部分的日期需发起新的申请单。</li><li><strong>业务招待模块「误餐地点」填写要求不明确</strong>（业务招待申请）</li><li><strong>处理</strong>：可由用户手动输入，或联系运维在后台关闭该字段。</li></ul>
+<h3>3. 境内 / 境外差旅报销</h3>
+<ul><li><strong>线下订票上传发票附件后，系统未自动带入信息</strong>（境内差旅报销）</li><li><strong>处理</strong>：线下订票发票需手动填写报销明细；仅对公发票支持系统自动识别并带入信息。</li><li><strong>对公付款是否在境外差旅报销模块进行</strong>（境外差旅报销）</li><li><strong>处理</strong>：不在差旅报销模块进行，对公付款请前往「应付」模块提交申请。</li><li><strong>境外差旅费用明细地域选择粒度</strong>（境外差旅报销）</li><li><strong>处理</strong>：填写「住宿明细」时需精确选择到<strong>城市</strong>；填写「出差补助」时选到<strong>国家</strong>即可。</li></ul>
+<h3>4. 一般费用、业务招待报销与借款/押金</h3>
+<ul><li><strong>一般费用报销发票上传位置</strong>（一般费用报销）</li><li><strong>处理</strong>：在单据的「附件」区域上传发票。</li><li><strong>修改明细行后，分摊行与收款信息行未自动更新</strong>（业务招待报销）</li><li><strong>处理</strong>：修改明细行后，需手动点击重新生成「分摊行」和「收款信息行」。</li><li><strong>登录后如何保证正常收款</strong>（员工押金保证金退款单）</li><li><strong>处理</strong>：请优先维护个人的「员工账户」信息。</li><li><strong>提示「人员字典未维护」</strong>（员工借款申请）</li><li><strong>用户侧操作</strong>：联系项目组提供：<code>人员</code>、<code>账号</code>、<code>性别</code>、<code>单位</code>。</li><li><strong>运维侧处置</strong>：由运维组登记后在后台进行「人员信息」维护。</li></ul>
+<h3>5. 通用填单与系统提示排查</h3>
+<ul><li><strong>「人员信息」已维护后，仍提示「登录人组织机构未匹配到的人员字典信息」</strong></li><li><strong>临时操作</strong>：从「应用」入口进入并查找「员工账户」，手工维护个人信息。</li><li><strong>根因排查</strong>：同步联系项目组登记确认，统一排查主数据来源问题。</li><li><strong>真实发票（按本单位税号开具且税务模块已开通）识别后未带到发票明细</strong></li><li><strong>处理</strong>：统一联系各单位税务老师，咨询本单位在税局的「乐企」申请是否已提交、预计何时开通。</li><li><strong>费控标准没有带出来（页面显示超标）</strong></li><li><strong>处理</strong>：截图连同员工信息反馈给费用组核查标准配置。</li><li><strong>单据「会计主体」没有自动带出</strong></li><li><strong>处理</strong>：联系费用组【王悠然】，提供<code>姓名</code>、<code>4A账号</code>以及<code>最细层级的单位及部门</code>。</li><li><strong>排查原因</strong>：该问题系最末级部门尚未绑定会计主体，需由后台补充配置。</li><li><strong>费用分摊区域科目信息没有自动带出</strong></li><li><strong>反馈</strong>：截图反馈给费用组排查。</li><li><strong>临时处置（按单据类型手工选用对照表）</strong>：</li></ul>
+<table><thead><tr><th>单据类型</th><th>核算科目</th><th>对方科目</th><th>成本费用项目</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td><strong>费用报销类单据</strong>（一般费用/差旅/业务招待等）</td><td><code>6602 管理费用</code></td><td><code>2241 其他应付款</code></td><td>选取与业务类型一致的「成本费用项目」</td></tr><tr><td><strong>员工借款申请单</strong></td><td><code>1221 其他应收款</code></td><td><code>1002 银行存款</code></td><td>留空不填</td></tr><tr><td><strong>员工押金/保证金退款单</strong></td><td><code>12211 保证金-其他</code> 或 <code>12399 押金-其他</code></td><td><code>2241 其他应付款</code></td><td>留空不填</td></tr></tbody></table>
+<ul><li><strong>收款信息区域「资金计划类型」和「现金流量项」没有自动带出</strong></li><li><strong>临时处置</strong>：反馈问题后，可按以下字段值手工选择：</li><li><code>资金计划类型</code>：选择 <strong><code>10021001 经营流出-支付其他-日常管理性支出-日常费用</code></strong></li><li><code>现金流量项</code>：<strong><code>经营流出-支付其他-日常管理性支出-日常费用</code></strong>（根据资金计划类型自动带出）</li><li><strong>选择「业务类型」弹窗选中后未带入</strong></li><li><strong>处理</strong>：在业务类型列表弹窗中勾选单选框后，<strong>务必点击弹窗右下角的蓝色【确定】按钮</strong>才会生效带入。</li><li><strong>单据提交后提示「单据类型未关联资金计划」</strong></li><li><strong>处理</strong>：该提示<strong>不是报错</strong>，仅作为提醒信息，不影响单据正常提交。</li></ul>
+<h2>三、商旅操作 Tips</h2>
+<h3>订购商旅资源（商旅首页及订单操作）</h3>
+<ol><li><strong>首次登录确认协议</strong>：首次进入商旅首页后，需先完成服务协议确认方可正常使用。</li><li><strong>预订超标处理</strong>：选择申请单后预订行程或酒店时，若系统提示「超标」，<strong>可以继续提交</strong>，按页面要求补充超标理由即可。</li></ol>
+<h2>待补充事项（原表留空项）</h2>
+<p>以下条目在原始知识库表格中暂无具体内容，后续收集到明确方案后可补充至本页：</p>
+<ul><li>费用填单：<code>单据提交后，凭证生成失败</code>（原表暂未填写排查步骤）</li><li>运维配置：<code>商旅审批流</code>、<code>商旅角色权限</code>、<code>费用配置</code>、<code>商旅配置</code>（原表为空模板）</li><li>商旅操作：<code>商旅标准</code>、<code>对账结算</code>、<code>企业管理</code>（原表为空模板）</li></ul>
+<h2>来源</h2>
+<ul><li>原始资料：用户提供的《测试配置与用户操作知识库》Excel（含文字与内嵌截图）</li><li>整理与入库日期：2026-11-30 初版；2026-12-03 图文结合补齐内嵌截图中的科目/资金计划临时对照表、选人/业务类型交互细节及各单据操作流程要点（各单据细则已同步归入对应专题文档）</li></ul></div></body></html>

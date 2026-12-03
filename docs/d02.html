@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>费用报账与商旅智能客服 Skill（`feibao-smart-support`） · 费报知识库</title><style>body{margin:0;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}h1,h2,h3{line-height:1.35}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:28px 0 8px;color:#1f4e79;border-bottom:1px solid #d8e2ec;padding-bottom:4px}
+h3{font-size:17px;margin:20px 0 6px;color:#2b2b2b}h4{font-size:15px;margin:16px 0 4px;color:#1f4e79}
+p{margin:6px 0}ul,ol{margin:6px 0 6px 22px}li{margin:2px 0}
+code{background:#f4f5f7;padding:1px 4px;border-radius:3px;font:13px/1.5 Menlo,Consolas,monospace}
+pre{background:#f7f8fa;border:1px solid #e6e8eb;border-radius:6px;padding:10px 12px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border:1px solid #d9dde3;padding:6px 8px;vertical-align:top}
+th{background:#2e5c8a;color:#fff;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:10px 0;padding:8px 12px;background:#f4f6f9;border-left:3px solid #9db4cb;color:#4a5560}
+img{max-width:100%;height:auto;border:1px solid #e6e8eb;border-radius:4px;margin:8px 0;display:block}
+.meta{color:#6b7480;font-size:13px;margin:0 0 20px}
+.nav{background:#f7f9fb;border-bottom:1px solid #e3e8ee;padding:10px 24px;font-size:14px}
+.nav a{color:#1a56a8;text-decoration:none;margin-right:14px}
+.grp{font:600 13px/1.6 inherit;color:#6b7480;letter-spacing:.04em;margin:22px 0 4px}
+.card{display:block;padding:9px 12px;border:1px solid #e3e8ee;border-radius:8px;margin:6px 0;color:#1f2328;text-decoration:none}
+.card:hover{background:#f6f9fc;border-color:#b9cde0}
+.card small{color:#6b7480}</style></head><body><div class="nav"><a href="../index.html">费报知识库</a><a href="../index.html">目录</a></div><div class="wrap"><h1>费用报账与商旅智能客服 Skill（`feibao-smart-support`）</h1><p class="meta">总纲 ｜ 源文件 README.md ｜ sha256 74ee57c7105c</p><h1>费用报账与商旅智能客服 Skill（<code>feibao-smart-support</code>）</h1>
+<p>本仓库是一个<strong>跨 AI 通用的标准 Agent Skill</strong>，内置费用报账与商旅一线支持知识库、干净脱敏的原始系统底图，以及按需动态画红框的标注脚本，供费报团队成员共享与共同维护。</p>
+<h2>目录结构</h2>
+<pre><code>feibao-smart-support/
+├── SKILL.md                  # AI 主指令与答题规范（极简直给、防脑补、动态画红框）
+├── README.md                 # 安装与团队协作说明
+├── scripts/
+│   └── annotate.py           # 基于原始底图按需动态画红框（不污染原图）
+└── references/               # 完整知识库（20 篇 Markdown + 脱敏原始系统底图）</code></pre>
+<h2>团队成员如何安装给自己的 AI</h2>
+<p>将本仓库克隆到对应 AI 工具的 Skills 目录即可生效：</p>
+<ul><li><strong>Antigravity / Codex（通用 <code>.agents</code> 目录）</strong>：</li></ul>
+<pre><code>  git clone &lt;本仓库地址&gt; ~/.agents/skills/feibao-smart-support</code></pre>
+<ul><li><strong>Cursor</strong>：</li></ul>
+<pre><code>  git clone &lt;本仓库地址&gt; ~/.cursor/skills/feibao-smart-support</code></pre>
+<ul><li><strong>Claude Code</strong>：</li></ul>
+<pre><code>  git clone &lt;本仓库地址&gt; ~/.claude/skills/feibao-smart-support</code></pre>
+<h2>多人共同维护流程（分支 + PR 审核制）</h2>
+<blockquote><code>main</code> 分支始终保持仓库主审核通过的正式版，<strong>严禁队友直接推送 <code>main</code></strong>。</blockquote>
+<ol><li><strong>同步最新正式版</strong>（新对话首次使用、修改前或手动同步时执行）：</li></ol>
+<pre><code>   cd ~/.agents/skills/feibao-smart-support
+   git checkout main &amp;&amp; git pull origin main</code></pre>
+<ol><li><strong>切新分支修改原文档</strong>（不另建“修改专用文件夹”，直接修订对应原 <code>.md</code> 方便 PR 逐行对比）：</li></ol>
+<pre><code>   git checkout -b docs/你的名字-20261203-简述</code></pre>
+<ol><li><strong>归档分类与命名铁律</strong>：</li></ol>
+<ul><li><strong>单据专属问题</strong> → <code>references/01-事前申请与费用报账/</code> 或 <code>02-员工押金与借还款业务/</code> 对应文件；</li><li><strong>公共财务环节</strong>（发票/预算/审批/凭证/支付）→ <code>references/03-发票·预算·审批·凭证·支付/</code> 对应文件；</li><li><strong>基础资料/标准/页面交互</strong> → <code>references/04-基础资料与页面交互/</code> 对应文件；</li><li><strong>待实测/分工/上线台账</strong> → <code>references/05-项目组对接与运维台账/</code> 对应文件；</li><li><strong>系统界面底图</strong>（先脱敏、保持无红框原图）→ <code>references/系统截图/单据名_模块名.png</code>；</li><li><strong>报错弹窗截图</strong>（先脱敏）→ <code>references/attachments/实测报错截图/单据名-报错关键词.png</code>；</li><li><strong>Excel/PDF 原件</strong> → <code>references/attachments/参考资料/YYYYMMDD_主题.ext</code>（核心结论同步写入对应 <code>.md</code>）；</li><li>如确需新建 <code>.md</code>，务必同步补入 <code>SKILL.md</code> 的索引。</li></ul>
+<ol><li><strong>推分支、提 PR 并切回 <code>main</code></strong>：</li></ol>
+<pre><code>   git add .
+   git commit -m "docs: 简述本次修改内容"
+   git push -u origin docs/你的名字-20261203-简述
+   git checkout main</code></pre>
+<p>推送后向 <code>main</code> 发起 Pull Request，等待仓库主审核 Merge 后全员同步生效。</p>
+<h2>动态画红框脚本用法</h2>
+<p>需要 Python 3 + Pillow（<code>pip install pillow</code>）：</p>
+<pre><code>python3 scripts/annotate.py \
+  -i references/系统截图/境内差旅报销_费用分摊模块.png \
+  -o /tmp/annotated.png \
+  -b 0.72,0.18,0.85,0.26</code></pre></div></body></html>
